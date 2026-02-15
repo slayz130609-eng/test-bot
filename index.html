@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de vues TikTok</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        #container {
+            width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #input {
+            width: 100%;
+            height: 30px;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        #button {
+            width: 100%;
+            height: 40px;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        #result {
+            width: 100%;
+            height: 60px;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h2>Générateur de vues TikTok</h2>
+        <input type="text" id="link-tiktok" placeholder="Entrer le lien TikTok">
+        <button id="button">Générer des vues</button>
+        <div id="result">
+            <p id="vue"></p>
+            <a href="#" id="lien-tiktok" target="_blank"></a>
+        </div>
+    </div>
+    
+    <script>
+        const input = document.getElementById('link-tiktok');
+        const button = document.getElementById('button');
+        const resultVue = document.getElementById('vue');
+        const lienTikTok = document.getElementById('lien-tiktok');
+        
+        button.addEventListener('click', function() {
+            const link = input.value;
+            
+            // Appel à la fonction pour générer des vues
+            const vue = generateViews(link);
+            resultVue.textContent = vue.toString();
+            
+            // Création du lien TikTok
+            const href = `https://www.tiktok.com/@${link.split('@')[1]}`;
+            lienTikTok.href = href;
+        });
+        
+        function generateViews(link) {
+            // Logique pour générer des vues (vous devez la mettre en place)
+            return Math.floor(Math.random() * 1000);
+        }
+    </script>
+</body>
+</html>
